@@ -1,63 +1,67 @@
 # Hi there 👋
 
-I'm Paul Greenwood: data scientist and developer working on document ingestion, retrieval systems, and agent tooling, with a background in biomedical informatics and federal geospatial data.
+I'm Paul Greenwood, a data scientist in Asheville, NC. I work on machine learning evaluation, document ingestion and retrieval, and agent tooling, with a background in biomedical informatics and federal geospatial data.
 
-Most of what I build lately answers the same question: how do you get messy, unstructured documents into a form a model can actually reason over? Scanned PDFs, OOXML, lab forms, literature, road inventories. The repos below are where I work that out.
+Most of what I build lately answers one of two questions. How do you get messy documents into a form a model can reason over? And how do you know the result holds up outside the data it was built on?
+
+## 🌱 Open source contributions
+
+- **Mozilla Firefox**: a small C++ cleanup in SpiderMonkey, the JavaScript engine. Landed for Firefox 164 ([bug 2097547](https://bugzilla.mozilla.org/show_bug.cgi?id=2097547)).
+- **PyHealth**: leakage checks for clinical benchmark tasks. They catch inputs recorded after the prediction time, patients shared across splits, and preprocessing fitted on test data ([#1885](https://github.com/sunlabuiuc/PyHealth/pull/1885), open).
+- **Hermit OS**: a fix for an ARM64 boot crash in the Uhyve hypervisor ([#1531](https://github.com/hermit-os/uhyve/pull/1531), open) and TCP keepalive support in the Rust kernel ([#2889](https://github.com/hermit-os/kernel/pull/2889), open).
+- **Mozilla Glean.js**: browser tests moved to W3C capabilities, so a patched dependency can go ([#2124](https://github.com/mozilla/glean.js/pull/2124), open).
 
 ## 🔨 What I'm building
 
-**Document ingestion & retrieval**
-- [**lab_submission_rag**](https://github.com/poglesbyg/lab_submission_rag) — RAG system that extracts laboratory submission data from PDF/DOCX into seven structured categories with validated models and per-field confidence scoring. ChromaDB, domain-specific chunking, pluggable Ollama/OpenAI/Claude backends.
-- [**pdf_slurper**](https://github.com/poglesbyg/pdf_slurper) — PDF table and metadata extraction (PyMuPDF + pdfplumber) with header normalization, numeric parsing, and content-hash idempotency into SQLite. CLI, FastAPI web UI, containerized.
-- [**bb_rag**](https://github.com/poglesbyg/bb_rag) — a RAG engine in Rust with no vector database and no framework. Sentence-aware chunking with overlap, TF-IDF and dense cosine retrieval, three swappable providers. Written to understand the internals rather than import them.
-- [**LitKG**](https://github.com/poglesbyg/LitKG) — integrating biomedical literature with structured knowledge graphs (CIVIC, TCGA, CPTAC) for hypothesis generation. Entity linking with ontology disambiguation, hybrid GNN + RAG.
+**Evaluation and clinical ML**
+- [**nopeek**](https://github.com/poglesbyg/nopeek): checks that a data pipeline never reads the future. It hides later data, reruns your real code, and compares the output. On [PyPI](https://pypi.org/project/nopeek/).
+- [**sepsis-early-warning**](https://github.com/poglesbyg/sepsis-early-warning): early sepsis prediction on 40,336 ICU admissions from two hospital systems. AUROC is 0.82 on the test split and 0.80 at the second hospital, which stayed untouched until the end. The [report](https://poglesbyg.github.io/sepsis-early-warning/) covers where it fails too.
+- [**fhir-rag**](https://github.com/poglesbyg/fhir-rag): question answering over FHIR records, with answers that cite the exact resources they rely on. Synthetic data only.
 
-**Agent tooling & Rust**
-- [**capscan**](https://github.com/poglesbyg/capscan) — diff the capability surface of a crate between versions: unsafe, FFI, process/network/filesystem access, build scripts. On [crates.io](https://crates.io/crates/capscan).
-- [**capscan-mcp**](https://github.com/poglesbyg/capscan-mcp) — MCP server exposing that scanning as agent-callable tools, so an agent can check what a dependency actually does before recommending a version bump. Ships with a Claude Code skill.
-- [**decidex**](https://github.com/poglesbyg/decidex) — extracts engineering decisions from git history and surfaces them in `CLAUDE.md`, Cursor rules, and Copilot instructions, so AI tools remember what you already decided. On npm.
-- [**tracelet**](https://github.com/poglesbyg/tracelet) — minimal embeddable Rust tracer: the `#[tracing::instrument]` you already use, without the OpenTelemetry dependency tree.
+**Document ingestion and retrieval**
+- [**lab_submission_rag**](https://github.com/poglesbyg/lab_submission_rag): extracts lab submission data from PDF and DOCX into seven structured categories, with a confidence score per field. Runs on Ollama, OpenAI or Claude.
+- [**pdf_slurper**](https://github.com/poglesbyg/pdf_slurper): PDF table and metadata extraction into SQLite, with a CLI and a FastAPI web UI.
+- [**bb_rag**](https://github.com/poglesbyg/bb_rag): a RAG engine in Rust with no vector database and no framework, written to understand the internals rather than import them.
+- [**LitKG**](https://github.com/poglesbyg/LitKG): connects biomedical literature with knowledge graphs (CIViC, TCGA, CPTAC) to rank candidate associations. Runs on a local LLM by default.
 
-**Science & geospatial**
-- [**ai-chipseq-mcp**](https://github.com/poglesbyg/ai-chipseq-mcp) — applying ChIP-seq peak-calling methodology to transformer attention patterns for model interpretability.
-- [**usda-forest-viz**](https://github.com/poglesbyg/usda-forest-viz) — downloading and visualizing USDA Forest Service Enterprise Data Warehouse geospatial datasets.
+**Agent tooling and Rust**
+- [**capscan**](https://github.com/poglesbyg/capscan): shows what new abilities a crate gains between versions, such as unsafe code, network access or build scripts. On [crates.io](https://crates.io/crates/capscan), with an [MCP server](https://github.com/poglesbyg/capscan-mcp) for agents and a daily [tracker](https://poglesbyg.github.io/capscan-leaderboard/) of the top 100 crates.
+- [**decidex**](https://github.com/poglesbyg/decidex): pulls engineering decisions out of git history and into `CLAUDE.md`, Cursor rules and Copilot instructions, so AI tools remember what you already decided. On [npm](https://www.npmjs.com/package/decidex).
+- [**tracelet**](https://github.com/poglesbyg/tracelet): a minimal embeddable tracer for Rust services, without the OpenTelemetry dependency tree. On [crates.io](https://crates.io/crates/tracelet).
+
+**Science and geospatial**
+- [**ai-chipseq-mcp**](https://github.com/poglesbyg/ai-chipseq-mcp): applies ChIP-seq peak calling to transformer attention patterns, for model interpretability.
+- [**usda-forest-viz**](https://github.com/poglesbyg/usda-forest-viz): downloads and maps USDA Forest Service geospatial datasets.
 
 ## 💼 Work
 
-**Data Scientist**
-Leading Solutions LLC:
-Supporting USDA Forest Service Hurricane Helene recovery for the National Forests in North Carolina. OCR ingestion pipelines for thousands of scanned survey documents, Python/ML analysis of forest road infrastructure across 1,900+ segments tied to billions in recovery funding, ArcGIS Online automation, and long-term strategic planning analysis.
+**Data Scientist, Leading Solutions LLC** (2025 to present)
+Supporting USDA Forest Service Hurricane Helene recovery for the National Forests in North Carolina: analysis of more than 1,900 forest road segments, OCR for thousands of scanned survey documents, RAG systems, and ArcGIS Online automation.
 
-**Product Manager & Developer**
-UNC Chapel Hill School of Medicine:
-AI/ML research tooling, genomics pipelines (NCGenes), clinical NLP, and FHIR/HL7 integrations.
+**Product Manager and Developer, UNC Chapel Hill School of Medicine** (2023 to 2025)
+Genomics pipelines (NCGenes), clinical NLP, FHIR and HL7 integrations, and AI research tooling.
 
-**Project Manager**
-UNC Chapel Hill:
-20+ concurrent research projects.
-
-**Program Coordinator**
-UNC Chapel Hill:
-EHR and precision analytics initiatives.
+**Program Coordinator, then Project Manager, UNC Chapel Hill** (2019 to 2023)
+More than 20 concurrent research projects, plus EHR and precision analytics initiatives.
 
 ## 🛠️ Tech
 
-- **AI/ML** — RAG architecture, embeddings and retrieval evaluation, LangChain, ChromaDB, MCP servers, OCR (pytesseract), NLP, scikit-learn
-- **Languages** — Python, Rust, TypeScript, SQL, R, Bash
-- **Data & geospatial** — pandas, GeoPandas, ArcGIS Online/Pro, matplotlib, seaborn, Plotly
-- **Health informatics** — FHIR, HL7, EHR systems, clinical data pipelines
-- **Infrastructure** — Linux (Fedora, CachyOS), Docker, Slurm, Singularity, Conda, Git, CI/CD
+- **AI and ML:** scikit-learn, PyTorch, RAG, LangChain, ChromaDB, MCP servers, LLM evaluation, OCR, NLP
+- **Languages:** Python, Rust, TypeScript, SQL, R, Bash
+- **Data and geospatial:** pandas, GeoPandas, ArcGIS Online and Pro, Plotly
+- **Health informatics:** FHIR, HL7, EHR systems, clinical data pipelines
+- **Infrastructure:** Linux (Fedora, CachyOS), Docker, Slurm, Git, CI/CD
 
 ## 🎓 Background
 
-- **MPS, Biomedical Health Informatics** — UNC Chapel Hill
-- **BA, English** — UNC Chapel Hill
-- **Additional coursework** — Chemistry (UNCG), Computer Science (University of Bergen), Linguistics (University of Oslo)
+- **MPS, Biomedical and Health Informatics**, UNC Chapel Hill
+- **BA, English**, UNC Chapel Hill
+- **Additional coursework:** chemistry (UNC Greensboro), computer science (University of Bergen), linguistics (University of Oslo)
 
 ## 📄 Publications
 
-- Co-author, *Nature* — GENYSIS
-- Wahl et al. (2021) — SARS-CoV-2 treatment research
+- Foss et al. (2026), coauthor. [Expanding access to genomic analysis and reporting in research studies: The GENYSIS research core](https://doi.org/10.1017/cts.2026.10696). *Journal of Clinical and Translational Science*
+- Wahl et al. (2021), coauthor as Paul O. Grant. [SARS-CoV-2 infection is effectively treated and prevented by EIDD-2801](https://doi.org/10.1038/s41586-021-03312-w). *Nature*
 
 ## 🌍 Languages
 
@@ -65,11 +69,11 @@ English (native) • Norwegian • Swedish • Danish
 
 ## 🤝 Open to collaborating on
 
-Retrieval and document-processing systems • agent tooling and MCP • biomedical informatics • open-source research tools
+Clinical ML evaluation • retrieval and document processing • agent tooling and MCP • open source research tools
 
 ## 🏔️ Otherwise
 
-Voracious reader • backcountry skiing • hiking • camping • cooking • acoustic guitar
+Voracious reader • mountain biking • backcountry skiing • hiking • camping • cooking • acoustic guitar
 
 ## 📫 Connect
 
