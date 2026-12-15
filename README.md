@@ -77,4 +77,4 @@ Voracious reader • mountain biking • backcountry skiing • hiking • campi
 
 ## 📫 Connect
 
-[LinkedIn](https://linkedin.com/in/poglesbyg) · [Portfolio](https://poglesbyg.github.io) · [Email](mailto:pogrant@alumni.unc.edu)
+[LinkedIn](https://linkedin.com/in/poglesbyg) · [Portfolio](https://poglesbyg.github.io) · [Email](mailto:poglesbyg@gmail.com)
