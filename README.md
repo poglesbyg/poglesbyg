@@ -7,7 +7,7 @@ Most of what I build lately answers one of two questions. How do you get messy d
 ## 🌱 Open source contributions
 
 - **Mozilla Firefox**: a small C++ cleanup in SpiderMonkey, the JavaScript engine. Landed for Firefox 164 ([bug 2097547](https://bugzilla.mozilla.org/show_bug.cgi?id=2097547)).
-- **PyHealth**: leakage checks for clinical benchmark tasks. They catch inputs recorded after the prediction time, patients shared across splits, and preprocessing fitted on test data ([#1885](https://github.com/sunlabuiuc/PyHealth/pull/1885), open).
+- **PyHealth**: leakage checks for clinical benchmark tasks. They catch inputs recorded after the prediction time, patients shared across splits, and preprocessing fitted on test data ([#1885](https://github.com/sunlabuiuc/PyHealth/pull/1885), merged).
 - **Hermit OS**: a fix for an ARM64 boot crash in the Uhyve hypervisor ([#1531](https://github.com/hermit-os/uhyve/pull/1531), open) and TCP keepalive support in the Rust kernel ([#2889](https://github.com/hermit-os/kernel/pull/2889), open).
 - **Mozilla Glean.js**: browser tests moved to W3C capabilities, so a patched dependency can go ([#2124](https://github.com/mozilla/glean.js/pull/2124), open).
 
