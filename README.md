@@ -1,13 +1,13 @@
 # Hi there 👋
 
-I'm Paul Greenwood, a data scientist in Asheville, NC. I work on machine learning evaluation, document ingestion and retrieval, and agent tooling, with a background in biomedical informatics and federal geospatial data.
+I'm Paul Greenwood, a data scientist in Asheville, NC, focused on clinical ML evaluation: testing whether health data and models hold up before anyone depends on them.
 
-Most of what I build lately answers one of two questions. How do you get messy documents into a form a model can reason over? And how do you know the result holds up outside the data it was built on?
+A model that scores well can still fail where it's used: at a new hospital, at its alert threshold, or because its features quietly read the future. I test for those failures first. My leakage checks are merged into PyHealth, and my sepsis model held its AUROC across ICUs while its alerts lost 91% of their value. The background is clinical data at the UNC School of Medicine (Epic, FHIR, HL7, clinical NLP) and an MPS in Biomedical and Health Informatics.
 
 ## 🌱 Open source contributions
 
-- **Mozilla Firefox**: a small C++ cleanup in SpiderMonkey, the JavaScript engine. Landed for Firefox 164 ([bug 2097547](https://bugzilla.mozilla.org/show_bug.cgi?id=2097547)).
 - **PyHealth**: leakage checks for clinical benchmark tasks. They catch inputs recorded after the prediction time, patients shared across splits, and preprocessing fitted on test data ([#1885](https://github.com/sunlabuiuc/PyHealth/pull/1885), merged).
+- **Mozilla Firefox**: a small C++ cleanup in SpiderMonkey, the JavaScript engine. Landed for Firefox 164 ([bug 2097547](https://bugzilla.mozilla.org/show_bug.cgi?id=2097547)).
 - **Hermit OS**: TCP keepalive support in the Rust kernel ([#2889](https://github.com/hermit-os/kernel/pull/2889), merged) and a fix for an ARM64 boot crash, moved from the Uhyve hypervisor into the kernel after review ([#2910](https://github.com/hermit-os/kernel/pull/2910), open).
 - **uutils coreutils**: `chmod` reports an invalid mode the way GNU does, checked against GNU 9.7 on 29 modes ([#17716](https://github.com/uutils/coreutils/pull/17716), merged). Also word and width handling for `wc` in single-byte locales ([#17713](https://github.com/uutils/coreutils/pull/17713), open), GNU behavior for `rm` prompts on unreadable and non-empty directories ([#17711](https://github.com/uutils/coreutils/pull/17711), [#17748](https://github.com/uutils/coreutils/pull/17748), open), and GNU-matching errors when an `mv` target is not a directory ([#17746](https://github.com/uutils/coreutils/pull/17746), open).
 - **Mozilla Glean.js**: browser tests moved to W3C capabilities, so a patched dependency can go ([#2124](https://github.com/mozilla/glean.js/pull/2124), open).
@@ -40,7 +40,7 @@ Most of what I build lately answers one of two questions. How do you get messy d
 Supporting USDA Forest Service Hurricane Helene recovery for the National Forests in North Carolina: analysis of more than 1,900 forest road segments, OCR for thousands of scanned survey documents, RAG systems, and ArcGIS Online automation.
 
 **Product Manager and Developer, UNC Chapel Hill School of Medicine** (2023 to 2025)
-Genomics pipelines (NCGenes), clinical NLP, FHIR and HL7 integrations, and AI research tooling.
+Clinical LLM and NLP tools on Epic, FHIR, and HL7, a hospital readmission risk model, AI vendor evaluation and a data governance framework, and genomics pipelines (NCGenes).
 
 **Program Coordinator, then Project Manager, UNC Chapel Hill** (2019 to 2023)
 More than 20 concurrent research projects, plus EHR and precision analytics initiatives.
