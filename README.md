@@ -2,7 +2,7 @@
 
 I'm Paul Greenwood, a data scientist in Asheville, NC, focused on clinical ML evaluation: testing whether health data and models hold up before anyone depends on them.
 
-A model that scores well can still fail where it's used: at a new hospital, at its alert threshold, or because its features quietly read the future. I test for those failures first. My leakage checks are merged into PyHealth, and my sepsis model held its AUROC across ICUs while its alerts lost 91% of their value. The background is clinical data at the UNC School of Medicine (Epic, FHIR, HL7, clinical NLP) and an MPS in Biomedical and Health Informatics.
+A model that scores well can still fail where it's used: at a new hospital, at its alert threshold, or because its features quietly read the future. I test for those failures first. My leakage checks are merged into PyHealth, and when I moved a sepsis model from a medical to a surgical ICU, its AUROC barely changed but its clinical utility at the same alert threshold fell from 0.47 to 0.09. The background is clinical data at the UNC School of Medicine (Epic, FHIR, HL7, clinical NLP) and an MPS in Biomedical and Health Informatics.
 
 ## 🌱 Open source contributions
 
